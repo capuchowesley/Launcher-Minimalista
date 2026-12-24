@@ -1,0 +1,1 @@
+Tela inicial estilo terminal CLI: 80 comandos, 18 temas e atalhos grandes.

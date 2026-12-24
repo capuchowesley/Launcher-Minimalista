@@ -1,0 +1,11 @@
+Launcher Minimalista transforma a tela inicial do seu Android num terminal CLI moderno: relógio grande com segundos, atalhos numerados bem visíveis e uma linha de comando pronta para usar.
+
+Digite `help` e explore 80 comandos: ifconfig, ping, neofetch, battery, weather, timer, notes, calc e muito mais. Ao digitar, o launcher sugere comandos, subcomandos, aplicativos instalados e telas de configuração — toque num chip ou complete com a tecla tab.
+
+Tudo é configurável por linha de comando: 18 temas (verde, âmbar, dracula, nord, matrix e outros), cores individuais, nome de usuário, prompt, tamanho da fonte e dos atalhos. Atalhos grandes personalizáveis, teclado próprio nas cores do tema só na tela inicial (com botão visível para trocar para o teclado do Android) e notificações que ecoam na tela como saída do terminal, se você ativar a leitura opcional.
+
+Também envia SMS direto pelo terminal, sempre com prévia e confirmação digitada — o app não lê nem recebe SMS.
+
+Privacidade em primeiro lugar: sem anúncios, sem rastreadores, sem conta e sem bibliotecas de terceiros. Permissões sensíveis (contatos, localização, SMS, notificações) só são pedidas quando você usa o comando correspondente, e o conteúdo das notificações fica só na memória do aparelho.
+
+Requer Android 8.0 ou mais novo. Depois de instalar, defina o Launcher Minimalista como tela inicial padrão nas configurações do Android.

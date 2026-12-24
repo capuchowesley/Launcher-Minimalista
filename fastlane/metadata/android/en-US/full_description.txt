@@ -1,0 +1,11 @@
+Launcher Minimalista turns your Android home screen into a modern CLI terminal: a large clock with seconds, clearly visible numbered shortcuts and a command line ready to use.
+
+Type `help` and explore 80 commands: ifconfig, ping, neofetch, battery, weather, timer, notes, calc and much more. As you type, the launcher suggests commands, subcommands, installed apps and system settings screens — tap a chip or complete with the tab key.
+
+Everything is configurable from the command line: 18 themes (green, amber, dracula, nord, matrix and more), individual colors, username, prompt, font size and shortcut size. Customizable large shortcuts, a built-in keyboard in your theme colors on the home screen only (with a visible button to switch to the Android keyboard), and notifications echoed on screen as terminal output if you enable the optional access.
+
+It can also send SMS directly from the terminal, always with a preview and typed confirmation — the app never reads or receives SMS.
+
+Privacy first: no ads, no trackers, no account and no third-party libraries. Sensitive permissions (contacts, location, SMS, notifications) are requested only when you use the matching command, and notification content stays in device memory only.
+
+Requires Android 8.0 or newer. After installing, set Launcher Minimalista as your default home app in Android settings.

@@ -1,0 +1,1 @@
+A CLI terminal-style home screen: 80 commands, 18 themes, large shortcuts.

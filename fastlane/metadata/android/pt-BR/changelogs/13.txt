@@ -1,0 +1,1 @@
+Botões visíveis para trocar entre o teclado próprio do launcher e o teclado do Android, sem digitar comando. A troca mantém o texto, o cursor e o foco, e a escolha fica salva.

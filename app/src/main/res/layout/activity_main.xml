@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Interface fiel ao Space, layout simples e previsível:
+  topo fixo (status, saudação, relógio, data, cabeçalho), meio rolável
+  com peso 1 (atalhos + separador + saída, um ScrollView só, sem
+  aninhamento) e base fixa (chips + entrada, sempre visíveis).
+  Sem RelativeLayout, sem insets manuais.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:clipToPadding="false"
+    android:orientation="vertical"
+    android:paddingStart="18dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="12dp">
+
+    <!-- Linha de status: ● online · wifi  bat 44% · v2.0.1   [tema: verde] -->
+    <LinearLayout
+        android:id="@+id/statusRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/statusDot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="●"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:layout_weight="1"
+            android:fontFamily="monospace"
+            android:singleLine="true"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/themeChip"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:fontFamily="monospace"
+            android:minWidth="0dp"
+            android:minHeight="40dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:stateListAnimator="@null"
+            android:text="tema: verde"
+            android:textAllCaps="false"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- Saudação: $ date — boa tarde, musica -->
+    <TextView
+        android:id="@+id/greeting"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="monospace"
+        android:textSize="16sp" />
+
+    <!-- Relógio grande com segundos menores elevados -->
+    <LinearLayout
+        android:id="@+id/clockRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:includeFontPadding="false"
+            android:text="13:12"
+            android:textSize="54sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/seconds"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:fontFamily="monospace"
+            android:includeFontPadding="false"
+            android:text="12"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/dateText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:fontFamily="monospace"
+        android:textSize="17sp" />
+
+    <!-- Cabeçalho dos atalhos: ~/atalhos  (8)            [editar] -->
+    <LinearLayout
+        android:id="@+id/shortcutsHeaderRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/shortcutsHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="monospace"
+            android:textSize="17sp" />
+
+        <Button
+            android:id="@+id/editButton"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:fontFamily="monospace"
+            android:minWidth="0dp"
+            android:minHeight="38dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:stateListAnimator="@null"
+            android:text="editar"
+            android:textAllCaps="false"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <!-- Meio rolável: atalhos + separador + saída rolam juntos.
+         Deslizar sobre as linhas rola; tocar numa linha abre o app. -->
+    <ScrollView
+        android:id="@+id/middleScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Linhas de atalho geradas em código dentro deste recipiente -->
+            <LinearLayout
+                android:id="@+id/shortcutsList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <View
+                android:id="@+id/separator"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Saída do terminal, com altura mínima sempre visível -->
+            <TextView
+                android:id="@+id/output"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:lineSpacingMultiplier="1.3"
+                android:minHeight="120dp"
+                android:textIsSelectable="true"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Chips de comandos rápidos -->
+    <LinearLayout
+        android:id="@+id/chipsRow1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/chipHelp"
+            style="@style/Chip"
+            android:text="help" />
+
+        <Button
+            android:id="@+id/chipIfconfig"
+            style="@style/Chip"
+            android:layout_marginStart="8dp"
+            android:text="ifconfig" />
+
+        <Button
+            android:id="@+id/chipPing"
+            style="@style/Chip"
+            android:layout_marginStart="8dp"
+            android:text="ping google.com" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/chipsRow2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/chipNeofetch"
+            style="@style/Chip"
+            android:text="neofetch" />
+
+        <Button
+            android:id="@+id/chipLs"
+            style="@style/Chip"
+            android:layout_marginStart="8dp"
+            android:text="ls" />
+
+        <Button
+            android:id="@+id/chipBattery"
+            style="@style/Chip"
+            android:layout_marginStart="8dp"
+            android:text="battery" />
+    </LinearLayout>
+
+    <!-- Sugestões de comando ao digitar (acima da entrada/teclado) -->
+    <HorizontalScrollView
+        android:id="@+id/suggestionsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:scrollbars="none"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/suggestionsRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <!-- Volta ao teclado do launcher (visível no modo system) -->
+    <LinearLayout
+        android:id="@+id/keyboardSwitchRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="end"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/keyboardSwitchChip"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:fontFamily="monospace"
+            android:minWidth="0dp"
+            android:minHeight="36dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:stateListAnimator="@null"
+            android:text="⌨ launcher"
+            android:textAllCaps="false"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- Linha de entrada em cartão: prompt, campo e botão verde ↵ -->
+    <LinearLayout
+        android:id="@+id/inputRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/prompt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="musica@m55:~$ "
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@null"
+            android:cursorVisible="true"
+            android:fontFamily="monospace"
+            android:hint="comando"
+            android:imeOptions="actionSend"
+            android:inputType="text|textNoSuggestions"
+            android:singleLine="true"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/sendButton"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:fontFamily="monospace"
+            android:minWidth="54dp"
+            android:minHeight="54dp"
+            android:padding="0dp"
+            android:stateListAnimator="@null"
+            android:text="↵"
+            android:textAllCaps="false"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Teclado próprio do launcher (painel na própria tela, nas cores
+         do tema; não é IME do sistema e não afeta outros apps).
+         As teclas são geradas em código dentro deste recipiente. -->
+    <LinearLayout
+        android:id="@+id/keyboardPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical"
+        android:paddingStart="4dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="6dp"
+        android:visibility="gone" />
+</LinearLayout>

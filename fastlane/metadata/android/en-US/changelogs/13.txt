@@ -1,0 +1,1 @@
+Visible buttons to switch between the launcher's own keyboard and the Android keyboard, no command needed. Switching keeps your text, cursor and focus, and your choice is saved.

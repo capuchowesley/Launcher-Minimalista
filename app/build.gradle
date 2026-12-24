@@ -1,0 +1,86 @@
+plugins {
+    id "com.android.application"
+}
+
+// Assinatura de release: variáveis de ambiente (CI) ou keystore.properties
+// FORA do repositório (../../launcher-android-private/keystore.properties).
+// Nenhuma senha fica no código-fonte.
+def keystoreProps = new Properties()
+def propsCandidates = [
+        file("../../launcher-android-private/keystore.properties"),
+        file("../keystore.properties"),
+        file("keystore.properties")
+]
+for (f in propsCandidates) {
+    if (f.exists()) {
+        f.withInputStream { keystoreProps.load(it) }
+        break
+    }
+}
+def ksFile = System.getenv("KEYSTORE_FILE") ?: keystoreProps.getProperty("storeFile")
+def ksPassword = System.getenv("KEYSTORE_PASSWORD") ?: keystoreProps.getProperty("storePassword")
+def ksAlias = System.getenv("KEY_ALIAS") ?: keystoreProps.getProperty("keyAlias")
+def ksKeyPassword = System.getenv("KEY_PASSWORD") ?: keystoreProps.getProperty("keyPassword")
+def hasSigning = ksFile && ksPassword && ksAlias && ksKeyPassword && file(ksFile).exists()
+
+android {
+    namespace "com.wpcapucho.terminalhome"
+    compileSdk 35
+    buildToolsVersion "35.0.0"
+
+    defaultConfig {
+        applicationId "com.wpcapucho.terminalhome"
+        minSdk 26
+        // targetSdk 34 nesta etapa: evita o edge-to-edge forçado do 35
+        // enquanto validamos a interface nova no aparelho.
+        targetSdk 34
+        versionCode 13
+        versionName "2.4.2"
+    }
+
+    signingConfigs {
+        if (hasSigning) {
+            release {
+                storeFile file(ksFile)
+                storePassword ksPassword
+                keyAlias ksAlias
+                keyPassword ksKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            if (hasSigning) {
+                signingConfig signingConfigs.release
+            }
+            // debuggable permanece false (padrão do release)
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+    }
+
+    packaging {
+        resources {
+            excludes += ["/META-INF/{AL2.0,LGPL2.1}"]
+        }
+    }
+}
+
+// Sem dependências: só o framework do Android.
+dependencies {
+}

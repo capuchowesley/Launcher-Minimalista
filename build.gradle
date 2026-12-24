@@ -1,0 +1,4 @@
+// Projeto sem dependências de terceiros: apenas o Android Gradle Plugin.
+plugins {
+    id "com.android.application" version "8.7.3" apply false
+}
