@@ -31,11 +31,11 @@ android {
     defaultConfig {
         applicationId "com.wpcapucho.terminalhome"
         minSdk 26
-        // targetSdk 34 nesta etapa: evita o edge-to-edge forçado do 35
+        // targetSdk 35 nesta etapa: evita o edge-to-edge forçado do 35
         // enquanto validamos a interface nova no aparelho.
-        targetSdk 34
-        versionCode 13
-        versionName "2.4.2"
+        targetSdk 35
+        versionCode 14
+        versionName "2.4.3"
     }
 
     signingConfigs {
