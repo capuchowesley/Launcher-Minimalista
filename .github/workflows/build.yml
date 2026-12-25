@@ -1,10 +1,11 @@
-name: Compilar APK de teste
-
+name: Gerar APK e AAB (Android)
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
-
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,11 +14,28 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
-      - name: Compilar
-        run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Guardar o APK
-        uses: actions/upload-artifact@v4
+          java-version: '17'
+      - name: Preparar assinatura
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: openssl enc -d -aes-256-cbc -pbkdf2 -in release.jks.enc -out release.jks -pass pass:"$KEYSTORE_PASSWORD"
+      - name: Compilar APK e AAB assinados
+        env:
+          KEYSTORE_FILE: ${{ github.workspace }}/release.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: chmod +x gradlew && ./gradlew assembleRelease bundleRelease
+      - uses: actions/upload-artifact@v4
         with:
-          name: launcher-minimalista-debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: launcher-minimalista
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/bundle/release/*.aab
+      - name: Publicar na release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/bundle/release/*.aab
