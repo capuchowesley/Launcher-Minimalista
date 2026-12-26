@@ -34,8 +34,8 @@ android {
         // targetSdk 36 nesta etapa: evita o edge-to-edge forçado do 35
         // enquanto validamos a interface nova no aparelho.
         targetSdk 36
-        versionCode 15
-        versionName "2.4.4"
+        versionCode 16
+        versionName "2.4.5"
     }
 
     signingConfigs {

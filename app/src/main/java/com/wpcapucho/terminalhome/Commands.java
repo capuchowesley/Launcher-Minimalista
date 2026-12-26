@@ -1604,18 +1604,14 @@ final class Commands {
                     + " caracteres; máximo 1000).");
             return;
         }
-        host.print("prévia do SMS (envio direto do terminal, "
-                + "sem abrir o app de mensagens):");
-        host.print("  para: " + number);
-        host.print("  texto: " + message);
-        host.warn("o envio usa sua operadora e pode custar conforme seu plano.");
-        final String dest = number;
-        final String body = message;
-        askConfirm(() -> {
-            host.print("confirmado — enviando por trás, direto do terminal...");
-            host.requestPerms(new String[]{Manifest.permission.SEND_SMS},
-                    () -> sendSms(dest, body));
-        });
+        // Edição Play: sem SEND_SMS. Abre o app de mensagens já
+        // endereçado e com o texto pronto para a pessoa enviar.
+        Intent i = new Intent(Intent.ACTION_SENDTO,
+                Uri.parse("smsto:" + Uri.encode(number)));
+        i.putExtra("sms_body", message);
+        host.print("abrindo o app de mensagens para " + number
+                + " com o texto pronto...");
+        host.startActivity(i);
     }
 
     /** "(11) 99999-8888" / "+55 11 99999 8888" -> "+5511999998888"/"11999998888". */

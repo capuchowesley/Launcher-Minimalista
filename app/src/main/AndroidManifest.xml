@@ -4,7 +4,6 @@
     <!-- Etapa 3: notificações e SMS. POST_NOTIFICATIONS declarada para
          o interruptor nas Configurações poder ser autorizado; pedida em
          tempo de execução só pelos comandos notifications/notify/timer.
-         SEND_SMS só é pedida depois da prévia + confirmação digitada. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -23,7 +22,6 @@
     <!-- Acesso especial (tela do sistema), só para o comando brightness -->
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.SEND_SMS" />
 
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
     <uses-feature android:name="android.hardware.wifi" android:required="false" />
