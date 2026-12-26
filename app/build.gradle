@@ -25,17 +25,17 @@ def hasSigning = ksFile && ksPassword && ksAlias && ksKeyPassword && file(ksFile
 
 android {
     namespace "com.wpcapucho.terminalhome"
-    compileSdk 35
+    compileSdk 36
     buildToolsVersion "35.0.0"
 
     defaultConfig {
         applicationId "com.wpcapucho.terminalhome"
         minSdk 26
-        // targetSdk 35 nesta etapa: evita o edge-to-edge forçado do 35
+        // targetSdk 36 nesta etapa: evita o edge-to-edge forçado do 35
         // enquanto validamos a interface nova no aparelho.
-        targetSdk 35
-        versionCode 14
-        versionName "2.4.3"
+        targetSdk 36
+        versionCode 15
+        versionName "2.4.4"
     }
 
     signingConfigs {
