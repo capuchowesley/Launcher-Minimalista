@@ -3,7 +3,7 @@
 
     <!-- Etapa 3: notificações e SMS. POST_NOTIFICATIONS declarada para
          o interruptor nas Configurações poder ser autorizado; pedida em
-         tempo de execução só pelos comandos notifications/notify/timer.
+         tempo de execução só pelos comandos notifications/notify/timer. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
